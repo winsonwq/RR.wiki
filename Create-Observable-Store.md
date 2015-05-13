@@ -1,1 +1,1 @@
-## Subscribe Streams from Action
+## Subscribe Streams from Actions

@@ -1,0 +1,1 @@
+RR(Reactive React) is a purely reactive implementation of Facebook Flux Architecture, which is based on [RxJS](https://github.com/Reactive-Extensions/RxJS).

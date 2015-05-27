@@ -55,7 +55,7 @@ In Flux Architecture, the data for View is from Store object, and in a Reactive 
 
 RR helps you to connect View and Store by using `RR.subscribe` mixin.
 
-```
+```js
 var React = require('react');
 var RR = require('reactive-react');
 var Rx = require('rx');

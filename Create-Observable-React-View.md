@@ -49,7 +49,7 @@ var View = React.classClass({
 
 In this case, when I click the link, the view would send out a object, so that the actions could subscribe.
 
-## Subscribe Streams from Stores
+## Subscribe from Stores
 
 In Flux Architecture, the data for View is from Store object, and in a Reactive Architecture, View should listen to the data change in Store.
 

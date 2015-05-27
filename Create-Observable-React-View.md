@@ -50,3 +50,40 @@ var View = React.classClass({
 In this case, when I click the link, the view would send out a object, so that the actions could subscribe.
 
 ## Subscribe Streams from Stores
+
+In Flux Architecture, the data for View is from Store object, and in a Reactive Architecture, View should listen to the data change in Store.
+
+RR helps you to connect View and Store by using `RR.subscribe` mixin.
+
+```
+var React = require('react');
+var RR = require('reactive-react');
+var Rx = require('rx');
+
+var Store = RR.Observable.createStore(
+  ViewAction, ['someActionDoneSuccess$'],
+  function(doneSuccess$) {
+    return doneSuccess$.map(function(data) {
+      return { data$: data.thePropertyIWant };
+    })
+  }
+);
+
+var View = React.createClass(function() {
+
+  mixins: [RR.observe(Store, { data$: 'dataChange' })],
+
+  dataChange: function(data) {
+    this.setState(data);
+  },
+
+  getInitialState: function() {
+    return { thePropertyIWant: 0 };
+  },
+
+  render: function() {
+    return <span>{ this.state.thePropertyIWant }</span>;
+  }
+
+});
+```
